@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Alfabeto Vivo | Aprender jugando</title>
+  <meta name="description" content="Actividades iniciales de letras, sonidos, sílabas y palabras.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Alfabeto Vivo, inicio">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Alfabeto <strong>Vivo</strong></span>
+    </a>
+    <button id="settings-toggle" class="quiet-button" aria-expanded="false" aria-controls="settings">Ajustes</button>
+  </header>
+
+  <main id="main">
+    <section class="welcome">
+      <p class="eyebrow">Explorar · escuchar · construir</p>
+      <h1>Hoy jugamos con las palabras</h1>
+      <p class="intro">Elige una actividad y avanza a tu ritmo. Puedes repetirla todas las veces que quieras.</p>
+    </section>
+
+    <section id="settings" class="settings panel" hidden aria-label="Ajustes de experiencia">
+      <h2>Personaliza la experiencia</h2>
+      <div class="settings-grid">
+        <label>Movimiento
+          <select id="motion-setting">
+            <option value="reduced">Reducido</option>
+            <option value="standard">Estándar</option>
+          </select>
+        </label>
+        <label>Tamaño del texto
+          <select id="text-setting">
+            <option value="normal">Normal</option>
+            <option value="large">Grande</option>
+            <option value="xlarge">Muy grande</option>
+          </select>
+        </label>
+        <label class="check-label"><input type="checkbox" id="sound-setting"> Activar sonidos breves</label>
+      </div>
+      <p class="small-note">Los ajustes se guardan solo en este dispositivo.</p>
+    </section>
+
+    <nav class="activity-tabs" aria-label="Actividades">
+      <button class="tab active" data-view="letters" aria-pressed="true">Letras</button>
+      <button class="tab" data-view="syllables" aria-pressed="false">Sílabas</button>
+      <button class="tab" data-view="words" aria-pressed="false">Palabras</button>
+    </nav>
+
+    <section id="letters-view" class="activity-view" aria-labelledby="letters-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Actividad 1</p><h2 id="letters-title">Conozcamos las letras</h2></div>
+        <span class="step-count" id="letter-count">1 de 5</span>
+      </div>
+      <article class="learning-card panel">
+        <div class="letter-display" id="letter-display" aria-live="polite">M</div>
+        <div class="learning-copy">
+          <p class="prompt">Esta es la letra</p>
+          <h3 id="letter-name">eme</h3>
+          <p>Su sonido inicial aparece en:</p>
+          <div class="example-word"><span aria-hidden="true">🌙</span><strong id="letter-example">mano</strong></div>
+          <p class="small-note" id="letter-hint">Mira la letra. Di su nombre o escucha cómo suena.</p>
+        </div>
+      </article>
+      <div class="controls">
+        <button id="letter-sound" class="secondary-button">Escuchar sonido</button>
+        <button id="letter-prev" class="secondary-button" disabled>Anterior</button>
+        <button id="letter-next" class="primary-button">Siguiente letra</button>
+      </div>
+    </section>
+
+    <section id="syllables-view" class="activity-view" hidden aria-labelledby="syllables-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Actividad 2</p><h2 id="syllables-title">Unamos sonidos</h2></div>
+        <span class="step-count" id="syllable-count">1 de 4</span>
+      </div>
+      <article class="learning-card panel">
+        <p class="prompt">Escucha y observa</p>
+        <div class="syllable-display" id="syllable-display" aria-live="polite">MA</div>
+        <p class="syllable-breakdown" id="syllable-breakdown">M + A = MA</p>
+        <p class="small-note" id="syllable-hint">Puedes decirlo en voz alta o señalarlo.</p>
+      </article>
+      <div class="controls">
+        <button id="syllable-sound" class="secondary-button">Escuchar</button>
+        <button id="syllable-prev" class="secondary-button" disabled>Anterior</button>
+        <button id="syllable-next" class="primary-button">Siguiente sílaba</button>
+      </div>
+    </section>
+
+    <section id="words-view" class="activity-view" hidden aria-labelledby="words-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Actividad 3</p><h2 id="words-title">Construyamos palabras</h2></div>
+        <span class="step-count" id="word-count">1 de 4</span>
+      </div>
+      <article class="learning-card panel">
+        <p class="prompt">Ordena las piezas para formar la palabra</p>
+        <div class="word-picture" id="word-picture" aria-hidden="true">🐱</div>
+        <div class="answer-slots" id="answer-slots" aria-label="Espacios para formar la palabra"></div>
+        <div class="piece-bank" id="piece-bank" aria-label="Sílabas disponibles"></div>
+        <p id="word-feedback" class="feedback" role="status" aria-live="polite">Selecciona las sílabas en el orden correcto.</p>
+        <div class="controls compact">
+          <button id="word-reset" class="secondary-button">Volver a empezar</button>
+          <button id="word-check" class="primary-button">Comprobar</button>
+        </div>
+      </article>
+      <div class="controls">
+        <button id="word-prev" class="secondary-button" disabled>Anterior</button>
+        <button id="word-next" class="primary-button">Siguiente palabra</button>
+      </div>
+    </section>
+
+    <section class="closing-note panel">
+      <span aria-hidden="true">🌱</span>
+      <p><strong>Cada avance cuenta.</strong> No hay reloj ni respuestas apresuradas. Puedes descansar o cambiar de actividad cuando quieras.</p>
+    </section>
+  </main>
+
+  <footer><p>Alfabeto Vivo · Prototipo educativo en desarrollo</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
